@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chinese Beginner Test | Pinyin & Myanmar</title>
+<style>
+:root{--ink:#242a2d;--muted:#687477;--gold:#c6a15b;--paper:#fff;--bg:#f3f5f4;--line:#dce2df;--soft:#f8f7f2;--green:#287a58}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Myanmar",sans-serif;line-height:1.65}
+header{background:#263234;color:white;padding:28px 18px;border-bottom:5px solid var(--gold)}.head{max-width:980px;margin:auto}h1{margin:0 0 4px;font-size:clamp(23px,4vw,34px)}.sub{color:#d9dfdc;font-size:14px}
+main{max-width:980px;margin:22px auto;padding:0 14px 50px}.panel,.section,.question{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:15px}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.meta label{font-size:13px;color:var(--muted)}input[type=text]{width:100%;padding:10px;border:1px solid var(--line);border-radius:7px;font-size:15px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.pill{background:#edf1ef;padding:6px 11px;border-radius:20px;font-size:13px}.bar{height:7px;background:#e5eae7;border-radius:8px;overflow:hidden;margin-top:12px}.bar span{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+h2{font-size:21px;margin:0 0 5px}.desc{color:var(--muted);font-size:14px;margin:0 0 15px}.question{padding:15px 17px}.qtitle{font-weight:700;margin-bottom:8px}.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.opt{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}.opt:hover{background:var(--soft);border-color:var(--gold)}input[type=radio]{margin-top:5px;accent-color:#947238}.pinyin{font-weight:600;letter-spacing:.15px}.passage{background:var(--soft);border-left:3px solid var(--gold);padding:13px 15px;border-radius:6px;margin:12px 0 16px}.sentence{width:100%;min-height:65px;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:15px;resize:vertical}
+.settitle{font-weight:700;margin:12px 0 5px}.title-select{padding:8px;border:1px solid var(--line);border-radius:7px;width:100%;max-width:440px;font-size:14px}
+button{border:0;border-radius:8px;padding:11px 17px;font-size:15px;font-weight:700;cursor:pointer}.primary{background:#263234;color:white}.secondary{background:#e9eeeb;color:var(--ink)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.result{display:none;background:white;border:2px solid var(--gold);border-radius:12px;padding:20px;margin-top:18px}.score{font-size:34px;font-weight:800}.review{margin-top:12px;color:var(--muted);font-size:14px}.correct{border-color:#7ab99b;background:#f1faf5}.wrong{border-color:#d58d8d;background:#fff5f5}.manual{background:#fff8e9;padding:12px;border-radius:8px;margin-top:10px}.manual input{width:75px;padding:7px;border:1px solid var(--line);border-radius:6px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:620px){.meta{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.panel,.section{padding:14px}}
+@media print{header{background:white;color:#222;border-color:#999}.sub{color:#555}body{background:white}.panel,.section,.question{break-inside:avoid}.actions{display:none}}
+</style>
+</head>
+<body>
+<header><div class="head"><h1>Chinese Beginner Test</h1><div class="sub">Pinyin Only · Myanmar–Chinese · Beginner Plus</div></div></header>
+<main>
+<div class="panel">
+ <div class="meta">
+  <div><label>ကျောင်းသားအမည် / Student name</label><input id="student" type="text" placeholder="Enter student name"></div>
+  <div><label>ရက်စွဲ / Date</label><input id="date" type="text" placeholder="DD / MM / YYYY"></div>
+  <div><label>အချိန် / Time allowed</label><input type="text" value="120 minutes" readonly></div>
+ </div>
+ <div class="stats"><span class="pill">100 Questions</span><span class="pill">100 Marks</span><span class="pill">Pinyin answers accepted without tone marks</span></div>
+ <div class="bar"><span id="progress"></span></div>
+ <div class="desc" style="margin:8px 0 0">ဖြေဆိုထားသော မေးခွန်းများ: <b id="answered">0</b> / 100</div>
+</div>
+<div class="section"><h2>Part 1 – Vocabulary Multiple Choice</h2><p class="desc">30 marks · မြန်မာအဓိပ္ပာယ်နှင့် ကိုက်ညီသော Pinyin ကို ရွေးပါ။</p><div id="part1"></div></div>
+<div class="section"><h2>Part 2 – Sentence Construction</h2><p class="desc">20 marks · မြန်မာဝါကျကို Pinyin ဖြင့် ပြန်ဆိုပါ။ စာကြောင်းတစ်ကြောင်းလျှင် ၁ မှတ်။ ဤအပိုင်းကို ဆရာ/ဆရာမက ကိုယ်တိုင်စစ်ဆေးပါမည်။</p><div id="part2"></div></div>
+<div class="section"><h2>Part 3 – Paragraph Reading & Comprehension</h2><p class="desc">30 marks · စာပိုဒ်ကို ဖတ်ပြီး အဖြေမှန်တစ်ခုကို ရွေးပါ။</p><div id="part3"></div></div>
+<div class="section"><h2>Part 4 – Paragraph Title Matching</h2><p class="desc">20 marks · စာပိုဒ်တစ်ပိုဒ်ချင်းစီ၏ အဓိကအကြောင်းအရာနှင့် ကိုက်ညီသော ခေါင်းစဉ်ကို ရွေးပါ။</p><div id="part4"></div></div>
+<div class="actions"><button class="primary" onclick="submitTest()">Submit test & mark</button><button class="secondary" onclick="window.print()">Print test</button><button class="secondary" onclick="resetTest()">Reset answers</button></div>
+<div class="result" id="result">
+ <h2>Test Result</h2><div id="studentResult"></div><div class="score" id="autoScore"></div><div id="manualBox" class="manual"></div><div class="score" id="finalScore"></div><div class="review" id="review"></div>
+</div>
+</main>
+<footer>Chinese Beginner Test · Pinyin + Myanmar · Teacher review required for Part 2</footer>
+<script>
+const p1=[
+["သစ်တော",["tiān kōng","sēn lín","shù shàng","shū běn"],1],
+["အောင်မြင်သည်",["chéng jì","gāo xìng","chéng gōng","jué de"],2],
+["ဈေးရောင်းသည်",["mǎi","yào","yòng","mài"],3],
+["ဈေးဝယ်သည်",["mǎi","mài","mǎi dān","bāng mǎi"],0],
+["စိတ်ပူသည်",["shēng qì","dān xīn","nánguò","hàipà"],1],
+["မကြာသေးမီက / အခုတလော",["xiàn zài","míng tiān","zuì jìn","jīn tiān"],2],
+["အတု",["zhēn de","jué duì","què dìng","jiǎ de"],3],
+["စုစုပေါင်း",["yí gòng","duō shǎo","yì xiē","yì diǎn"],0],
+["မီးသတ်သမား",["lǎo shī","xiāo fáng yuán","fú wù yuán","lǎo bǎn"],1],
+["လေးစားအားကျသည်",["gǎn xiè","xǐ huān","pèi fú","tǎo yàn"],2],
+["အကြောင်းမရှိဘဲ",["yīn wèi","wú liáo","wú yuán wú gù","wèi shén me"],2],
+["သတ္တိ",["yǒng qì","nǎo zi","shēn tǐ","yán sè"],0],
+["စိတ်ပျက်သည်",["shī wàng","shēng qì","kāi xīn","jué de"],0],
+["အကြိုက်ဆုံး",["zuì","zuì xǐ huān","xǐ huān","fēi cháng"],1],
+["အရပ်ပုသော",["duǎn","xiǎo","ǎi","cháng"],2],
+["အာလူးကြော်အချပ်",["shǔ tiáo","shǔ piàn","tǔ dòu","yù mǐ"],1],
+["နွားနို့",["suān nǎi","guǒ zhī","niú nǎi","kā fēi"],2],
+["ဟင်းနုနွယ်",["shēng cài","bō cài","cōng","qié zi"],1],
+["သစ်တော်သီး",["jú zi","lí","yòu zi","máng guǒ"],1],
+["နဂါးမောက်သီး",["huǒ lóng guǒ","shān zhú","bō luó","cǎo méi"],0],
+["မျက်လုံး",["bí zi","zuǐ","yǎn jing","yá chǐ"],2],
+["လည်ပင်း",["bó zi","tóu","shǒu","tuǐ"],0],
+["မိနစ်",["miǎo","diǎn","fēn","hào"],2],
+["ပြီးခဲ့သောအပတ်",["xià gè xīng qī","shàng gè xīng qī","měi tiān","xià gè yuè"],1],
+["မွေးနေ့",["lǐ wù","shēng rì","jì jié","nián"],1],
+["စောင့်သည်",["děng","tíng","zǒu","qù"],0],
+["ငွေလဲလှယ်သည်",["mǎi","mài","duì huàn","mǎi dān"],2],
+["စားပွဲထိုး / ဝန်ဆောင်မှုပေးသူ",["lǎo bǎn","fú wù yuán","xiāo fáng yuán","xué sheng"],1],
+["ရပ်သည်",["zǒu","zuò","tíng","chū"],2],
+["အခုမှ / နောက်ကျမှ",["cái","guò","chà","xiān"],0]
+];
+const p2=[
+"ကျွန်တော်က မြန်မာလူမျိုးဖြစ်ပါတယ်။","ကျွန်မရဲ့ညီမလေးက ပန်းရောင်ကို ကြိုက်တယ်။","မင်းမှာ စာအုပ်ဘယ်နှအုပ်ရှိလဲ။","ကျွန်တော်တို့ မနက်ဖြန် ကျောင်းကို သွားမယ်။","သူက ကျွန်တော့်ရဲ့အစ်ကိုဖြစ်ပြီး အရမ်းချောတယ်။","ဒီခွေးလေးက အရမ်းချစ်စရာကောင်းတယ်။","ကျွန်မ အခု ဗိုက်ဆာနေပြီ။","ဒီပန်းသီးတစ်လုံး ဘယ်လောက်ကျလဲ။","ကျွန်တော့်အဖေက နေ့တိုင်း အလုပ်သွားတယ်။","မင်း ဘာကြောင့် စိတ်ဆိုးနေတာလဲ။","ကျွန်မမှာ အပြာရောင်ထီးတစ်လက်ရှိတယ်။","မင်းရဲ့ဖုန်းနံပါတ် ဘယ်လောက်လဲ။","ဒီဆိုင်က ခေါက်ဆွဲကြော်ကို ကျွန်တော် အရမ်းကြိုက်တယ်။","သူတို့အားလုံး တရုတ်စာကို နားလည်တယ်။","ကျွန်မရဲ့အမေက မနေ့က သစ်သီးဝယ်ခဲ့တယ်။","ဒီကော်ဖီက အရမ်းပူတယ်။","မင်းရဲ့မွေးနေ့က ဘယ်နေ့လဲ။","ကျွန်တော်က သူငယ်ချင်းကို ကူညီချင်တယ်။","သူ့ရဲ့ဆံပင်က ရှည်ပြီး မျက်လုံးက ကြီးတယ်။","ကျေးဇူးတင်ပါတယ်။ မင်းက အရမ်းကောင်းတဲ့သူငယ်ချင်းပါ။"
+];
+const passages=[
+["Reading 1 – Wǒ de jiā (我的家)",`Wǒ jiào Míng Míng, wǒ shì Miǎn diàn rén. Wǒ jīn nián shí èr suì. Wǒ jiā yǒu wǔ gè rén: bà ba, mā ma, gē ge, mèi mei hé wǒ.\n\nWǒ bà ba shì lǎo shī, tā měi tiān qù xué xiào shàng bān. Wǒ mā ma xǐ huān zuò fàn, tā zuò de fàn hěn hǎo chī. Wǒ gē ge xǐ huān wán diàn nǎo, dàn shì wǒ mèi mei bù xǐ huān wán diàn nǎo. Tā zuì xǐ huān chàng gē hé tiào wǔ.\n\nWǒ hěn xǐ huān wǒ de jiā rén. Wǒ men měi gè xīng qī liù dōu zài jiā chī fàn. Yǒu shí hou, wǒ men yě huì yì qǐ qù chāo shì mǎi shuǐ guǒ.`,
+[
+["Míng Míng shì nǎ guó rén?",["Zhōng guó rén","Miǎn diàn rén","Tài guó rén","Měi guó rén"],1],
+["Tā jīn nián jǐ suì?",["Shí suì","Shí yī suì","Shí èr suì","Shí sān suì"],2],
+["Tā jiā yǒu jǐ gè rén?",["Sì gè","Wǔ gè","Liù gè","Qī gè"],1],
+["Tā bà ba zuò shén me?",["Lǎo shī","Lǎo bǎn","Fú wù yuán","Xiāo fáng yuán"],0],
+["Tā mā ma xǐ huān zuò shén me?",["Chàng gē","Tiào wǔ","Zuò fàn","Shàng bān"],2],
+["Míng Míng de gē ge xǐ huān shén me?",["Chàng gē","Wán diàn nǎo","Tiào wǔ","Kàn shū"],1],
+["Mèi mei zuì xǐ huān shén me?",["Wán diàn nǎo","Zuò fàn","Chàng gē hé tiào wǔ","Shàng bān"],2],
+["Tā men měi gè xīng qī liù zài nǎ lǐ chī fàn?",["Xué xiào","Chāo shì","Jiā","Fàn diàn"],2],
+["Tā men yǒu shí hou qù chāo shì zuò shén me?",["Mǎi yī fu","Mǎi shuǐ guǒ","Mǎi shū","Mǎi diàn nǎo"],1],
+["Nǎ yí jù huà shì duì de?",["Míng Míng jiā yǒu sān gè rén.","Tā bà ba shì lǎo shī.","Tā mèi mei xǐ huān wán diàn nǎo.","Tā men měi tiān qù chāo shì."],1]
+]],
+["Reading 2 – Qù chāo shì mǎi dōng xi (去超市买东西)",`Jīn tiān shì xīng qī rì, Wáng Lì hé tā de mā ma yì qǐ qù chāo shì. Tā men xiǎng mǎi yì xiē shuǐ guǒ hé shū cài.\n\nWáng Lì xiǎng mǎi máng guǒ, xiāng jiāo hé cǎo méi. Tā mā ma xiǎng mǎi hú luó bo, huáng guā hé jī dàn. Tā men kàn dào yì píng guǒ zhī, dàn shì jià gé tài guì le, suǒ yǐ tā men méi yǒu mǎi.\n\nHòu lái, Wáng Lì kàn dào yì zhǒng xīn de shuǐ guǒ. Tā wèn lǎo bǎn: "Qǐng wèn, zhè ge shuǐ guǒ jiào shén me?" Lǎo bǎn shuō: "Zhè ge jiào huǒ lóng guǒ." Wáng Lì jué de hěn kě ài, jiù mǎi le liǎng gè.`,
+[
+["Jīn tiān shì xīng qī jǐ?",["Xīng qī wǔ","Xīng qī liù","Xīng qī rì","Xīng qī yī"],2],
+["Shéi hé Wáng Lì yì qǐ qù chāo shì?",["Bà ba","Mā ma","Gē ge","Péng yǒu"],1],
+["Tā men xiǎng mǎi shén me?",["Yī fu hé shū","Shuǐ guǒ hé shū cài","Diàn nǎo hé shū","Jiǎo zi hé pí jiǔ"],1],
+["Wáng Lì xiǎng mǎi nǎ xiē shuǐ guǒ?",["Máng guǒ, xiāng jiāo, cǎo méi","Jú zi, lí, yē zi","Pú táo, níng méng, xī guā","Bō luó, shān zhú, yòu zi"],0],
+["Tā mā ma xiǎng mǎi shén me?",["Niú ròu hé jī ròu","Hú luó bo, huáng guā hé jī dàn","Miàn tiáo hé miàn bāo","Chá hé kā fēi"],1],
+["Wèi shén me tā men méi yǒu mǎi guǒ zhī?",["Yǐ jīng méi yǒu le.","Bù xǐ huān.","Jià gé tài guì le.","Lǎo bǎn bù mài."],2],
+["Wáng Lì wèn lǎo bǎn shén me?",["Zhè ge duō shǎo qián?","Zhè ge shuǐ guǒ jiào shén me?","Nǐ jiào shén me míng zi?","Chāo shì zài nǎ lǐ?"],1],
+["Xīn de shuǐ guǒ jiào shén me?",["Shān zhú","Cǎo méi","Huǒ lóng guǒ","Máng guǒ"],2],
+["Wáng Lì mǎi le jǐ gè?",["Yí gè","Liǎng gè","Sān gè","Sì gè"],1],
+["Nǎ yí jù huà shì duì de?",["Tā men mǎi le guǒ zhī.","Wáng Lì zhǐ mǎi le shū cài.","Wáng Lì mǎi le liǎng gè huǒ lóng guǒ.","Tā men xīng qī yī qù chāo shì."],2]
+]],
+["Reading 3 – Wǒ de shēng rì (我的生日)",`Wǒ de shēng rì shì sān yuè shí wǔ hào. Jīn nián wǒ xiǎng hé péng yǒu yì qǐ guò shēng rì. Wǒ men yuē hǎo le xià wǔ liù diǎn zài wǒ jiā jiàn miàn.\n\nWǒ mā ma zǎo shàng qù chāo shì mǎi dōng xi. Tā mǎi le yí gè dàngāo, yì xiē táng guǒ, yì píng guǒ zhī hé yì xiē shuǐ guǒ. Wǒ bà ba zài jiā zhǔn bèi fàn hé kā fēi.\n\nXià wǔ, wǒ de péng yǒu dōu lái le. Yǒu de sòng wǒ lǐ wù, yǒu de hé wǒ chàng gē, hái yǒu de hé wǒ wán yóu xì. Wǒ jué de jīn tiān fēi cháng kāi xīn. Wǒ xī wàng míng nián de shēng rì yě néng zhè yàng guò.`,
+[
+["Wǒ de shēng rì shì jǐ yuè jǐ hào?",["Sān yuè shí hào","Sān yuè shí wǔ hào","Sì yuè shí wǔ hào","Wǔ yuè shí wǔ hào"],1],
+["Wǒ xiǎng hé shéi guò shēng rì?",["Lǎo shī","Jiā rén","Péng yǒu","Tóng xué"],2],
+["Tā men yuē hǎo jǐ diǎn jiàn miàn?",["Wǔ diǎn","Liù diǎn","Qī diǎn","Bā diǎn"],1],
+["Tā men zài nǎ lǐ jiàn miàn?",["Chāo shì","Xué xiào","Fàn diàn","Wǒ jiā"],3],
+["Mā ma zǎo shàng qù nǎ lǐ?",["Xué xiào","Chāo shì","Yóu jú","Yī yuàn"],1],
+["Mā ma mǎi le shén me?",["Dàngāo hé shuǐ guǒ","Yī fu hé xié","Shū hé qiān bǐ","Miàn tiáo hé jī ròu"],0],
+["Bà ba zài jiā zuò shén me?",["Chàng gē","Wán yóu xì","Zhǔn bèi fàn hé kā fēi","Mǎi dōng xi"],2],
+["Péng yǒu sòng le wǒ shén me?",["Lǐ wù","Shū běn","Shuǐ guǒ","Diàn nǎo"],0],
+["Wǒ jué de jīn tiān zěn me yàng?",["Hěn nánguò","Hěn shēng qì","Fēi cháng kāi xīn","Hěn wú liáo"],2],
+["Wǒ xī wàng shén me?",["Míng nián bù guò shēng rì.","Míng nián yě néng zhè yàng guò shēng rì.","Míng nián qù Zhōng guó.","Míng nián bù jiàn péng yǒu."],1]
+]]
+];
+const sets=[
+["Set A",["Wǒ de xué xiào","Wǒ de jiā rén","Wǒ de shēng rì"],["Wǒ jiào Xiǎo Míng. Wǒ yǒu yí gè gē ge hé yí gè mèi mei. Wǒ bà ba hěn gāo, mā ma hěn piào liang. Wǒ men dōu xǐ huān zài yì qǐ chī fàn.","Wǒ měi tiān zǎo shàng qī diǎn qù xué xiào. Wǒ xǐ huān xué Zhōng wén hé Yīng wén. Wǒ de lǎo shī hěn hǎo, yě hěn bāng máng wǒ.","Jīn tiān shì wǒ de shēng rì. Wǒ de péng yǒu lái wǒ jiā. Wǒ men yì qǐ chī dàngāo, chàng gē hé wán yóu xì."],[1,0,2]],
+["Set B",["Qù chāo shì mǎi dōng xi","Wǒ xǐ huān de shuǐ guǒ","Zài fàn diàn chī fàn"],["Wǒ zuì xǐ huān máng guǒ hé cǎo méi. Máng guǒ hěn tián, cǎo méi yǒu yì diǎn suān. Xià tiān, wǒ yě xǐ huān hē xī guā zhī.","Jīn tiān wǒ hé mā ma qù chāo shì. Wǒ men mǎi le jī dàn, hú luó bo, huáng guā hé yì xiē shuǐ guǒ. Huí jiā de shí hou, wǒ bāng mā ma ná dōng xi.","Wǒ hé péng yǒu qù fàn diàn. Wǒ men diǎn le chǎo fàn, jī ròu hé chá. Chī wán le yǐ hòu, wǒ men jiào fú wù yuán mǎi dān."],[1,0,2]],
+["Set C",["Wǒ de shēng huó","Wǒ de shēn tǐ","Wǒ de péng yǒu"],["Wǒ měi tiān zǎo shàng qī diǎn qǐ chuáng. Chī wán zǎo fàn, wǒ qù xué xiào. Xià wǔ huí jiā hòu, wǒ zuò zuò yè, rán hòu tīng gē.","Wǒ de péng yǒu jiào Lì Lì. Tā hěn gāo, yě hěn piào liang. Tā xǐ huān chàng gē, wán yóu xì, yě cháng cháng bāng máng bié rén.","Wǒ de tóu yǒu yì diǎn tòng, yǎn jing yě hěn lèi. Jīn tiān wǒ bù xiǎng qù xué xiào, xiǎng zài jiā xiū xi."],[0,2,1]],
+["Set D",["Mǎi dōng xi hé huàn qián","Wǒ de lǚ yóu","Wǒ de dòng wù péng yǒu"],["Wǒ jiā yǒu yì zhī gǒu hé yì zhī māo. Gǒu xǐ huān zài wài miàn wán, māo xǐ huān zài jiā lǐ shuì jiào. Tā men dōu hěn kě ài.","Shàng gè xīng qī, wǒ hé jiā rén qù hǎi biān lǚ yóu. Nà lǐ de tiān kōng hěn lán, tiān qì hěn hǎo. Wǒ men zài hǎi biān wán le liǎng gè xiǎo shí.","Wǒ yǒu yì xiē rén mín bì, xiǎng huàn yì xiē měi yuán. Rán hòu wǒ qù shāng diàn mǎi le yì shuāng xié hé yí jiàn yī fu."],[2,1,0]],
+["Set E",["Wǒ de shēng rì lǐ wù","Wǒ de jiā","Wǒ de yǐn shí","Wǒ de xué xiào"],["Wǒ měi tiān zài jiā chī zǎo fàn. Wǒ xǐ huān chī miàn bāo hé jī dàn, hái xǐ huān hē niú nǎi. Wǒ jué de zhè xiē dōu hěn hǎo chī.","Wǒ jiā zài yí gè gāo lóu lǐ. Wǒ jiā yǒu sì gè rén. Wǒ bà ba, mā ma, dì di hé wǒ zhù zài yì qǐ.","Wǒ de xué xiào hěn dà. Xué xiào lǐ yǒu hěn duō lǎo shī hé xué sheng. Wǒ měi tiān zài xué xiào xué xí, yě hé péng yǒu yì qǐ wán.","Míng tiān shì wǒ de shēng rì. Wǒ de gē ge gěi wǒ yí běn shū, mèi mei gěi wǒ yí gè wán jù. Wǒ hěn gāo xìng."],[2,1,3,0]],
+["Set F",["Wǒ de shēng huó hé shí jiān","Wǒ de gǒu","Zài shāng diàn mǎi dōng xi","Wǒ de shēn tǐ"],["Wǒ měi tiān liù diǎn qǐ chuáng, qī diǎn chī zǎo fàn, bā diǎn qù xué xiào. Wǎn shàng jiǔ diǎn wǒ shuì jiào. Wǒ jué de zhè yàng de shēng huó hěn hǎo.","Wǒ de gǒu jiào Xiǎo Bái. Tā shì bái sè de, yǒu liǎng zhī dà ěr duo. Tā xǐ huān chī ròu, yě xǐ huān zài shù shàng kàn xiǎo niǎo.","Jīn tiān wǒ hé jiě jie qù shāng diàn. Wǒ xiǎng mǎi yì bēi kā fēi, jiě jie xiǎng mǎi yì jiàn yī fu. Wǒ men jué de dōng xi yǒu yì diǎn guì.","Zuó tiān wǒ de tóu hěn tòng, shēn tǐ yě bú tài hǎo. Wǒ mā ma jiào wǒ zài jiā xiū xi, hái gěi wǒ hē le yì bēi rè shuǐ."],[0,1,2,3]]
+];
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function radioQ(container,id,q,opts){let d=document.createElement('div');d.className='question';d.id='qbox'+id;d.innerHTML=`<div class="qtitle">${id}. ${esc(q)}</div><div class="opts">${opts.map((o,i)=>`<label class="opt"><input type="radio" name="q${id}" value="${i}" onchange="updateProgress()"><span>${String.fromCharCode(65+i)}. <span class="pinyin">${esc(o)}</span></span></label>`).join('')}</div>`;container.appendChild(d)}
+function render(){
+ let a=document.getElementById('part1');p1.forEach((q,i)=>radioQ(a,i+1,q[0],q[1]));
+ let b=document.getElementById('part2');p2.forEach((q,i)=>{let d=document.createElement('div');d.className='question';d.innerHTML=`<div class="qtitle">${i+1}. ${esc(q)}</div><textarea class="sentence" id="s${i}" placeholder="Write your answer in Pinyin..."></textarea>`;b.appendChild(d)});
+ let c=document.getElementById('part3');let n=31;passages.forEach(p=>{let h=document.createElement('div');h.className='passage';h.innerHTML=`<b>${esc(p[0])}</b><div style="white-space:pre-line;margin-top:8px">${esc(p[1])}</div>`;c.appendChild(h);p[2].forEach(q=>radioQ(c,n++,q[0],q[1]))});
+ let f=document.getElementById('part4');let k=61;sets.forEach(set=>{let d=document.createElement('div');d.className='question';d.innerHTML=`<div class="qtitle">${set[0]}</div><div class="desc">Titles: ${set[1].map((t,i)=>`${String.fromCharCode(65+i)}. ${esc(t)}`).join('　 |　 ')}</div>`;set[2].forEach((para,i)=>{let opts=set[1].map((t,j)=>`<option value="${j}">${String.fromCharCode(65+j)}. ${esc(t)}</option>`).join('');d.innerHTML+=`<div class="passage"><b>Paragraph ${i+1}</b><div style="margin:7px 0">${esc(para)}</div><select class="title-select" id="t${k}" onchange="updateProgress()"><option value="">Choose a title...</option>${opts}</select></div>`;k++});f.appendChild(d)});
+}
+function updateProgress(){let count=0;for(let i=1;i<=30;i++)if(document.querySelector(`input[name=q${i}]:checked`))count++;for(let i=31;i<=60;i++)if(document.querySelector(`input[name=q${i}]:checked`))count++;for(let i=61;i<=80;i++)if(document.getElementById('t'+i).value!=='')count++;for(let i=0;i<20;i++)if(document.getElementById('s'+i).value.trim())count++;document.getElementById('answered').textContent=count;document.getElementById('progress').style.width=(count)+'%'}
+function submitTest(){
+ let auto=0,unanswered=0,wrong=[];
+ p1.forEach((q,i)=>{let v=document.querySelector(`input[name=q${i+1}]:checked`);if(v&&+v.value===q[2]){auto++;document.getElementById('qbox'+(i+1)).classList.add('correct')}else{unanswered+=!v;document.getElementById('qbox'+(i+1)).classList.add('wrong');wrong.push(i+1)}});
+ let id=31;passages.forEach(p=>p[2].forEach(q=>{let v=document.querySelector(`input[name=q${id}]:checked`);if(v&&+v.value===q[2]){auto++;document.getElementById('qbox'+id).classList.add('correct')}else{unanswered+=!v;document.getElementById('qbox'+id).classList.add('wrong');wrong.push(id)}id++}));
+ id=61;sets.forEach(s=>s[2].forEach((para,i)=>{let v=document.getElementById('t'+id);if(v.value!==''&&+v.value===s[3][i])auto++;else{unanswered+=v.value==='';wrong.push(id)}id++}));
+ let name=document.getElementById('student').value.trim()||'Student';document.getElementById('studentResult').textContent='Student: '+name;
+ document.getElementById('autoScore').textContent=`Auto-marked score: ${auto} / 80`;
+ document.getElementById('manualBox').innerHTML=`<b>Part 2 – Teacher marking</b><p>Sentence construction score (0–20): <input type="number" id="manualScore" min="0" max="20" value="0" oninput="updateFinal(${auto})"> / 20</p><small>Teacher: enter the student's sentence-construction mark after checking the Pinyin, vocabulary and word order.</small>`;
+ document.getElementById('finalScore').textContent=`Final score: ${auto} + 0 / 100 = ${auto} / 100`;
+ document.getElementById('review').textContent=`Unanswered or incorrect auto-marked questions: ${wrong.length}. Green = correct; red = incorrect or unanswered.`;
+ document.getElementById('result').style.display='block';document.getElementById('result').scrollIntoView({behavior:'smooth'});
+ document.getElementById('manualScore').addEventListener('input',()=>updateFinal(auto));
+}
+function updateFinal(auto){let m=Math.max(0,Math.min(20,Number(document.getElementById('manualScore').value)||0));document.getElementById('finalScore').textContent=`Final score: ${auto} + ${m} / 100 = ${auto+m} / 100`}
+function resetTest(){if(!confirm('Clear all answers and start again?'))return;document.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);document.querySelectorAll('textarea').forEach(x=>x.value='');document.querySelectorAll('select').forEach(x=>x.value='');document.querySelectorAll('.question').forEach(x=>x.classList.remove('correct','wrong'));document.getElementById('result').style.display='none';updateProgress();window.scrollTo({top:0,behavior:'smooth'})}
+render();updateProgress();
+</script>
+</body></html>
