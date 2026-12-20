@@ -15,6 +15,7 @@ h2{font-size:21px;margin:0 0 5px}.desc{color:var(--muted);font-size:14px;margin:
 .settitle{font-weight:700;margin:12px 0 5px}.title-select{padding:8px;border:1px solid var(--line);border-radius:7px;width:100%;max-width:440px;font-size:14px}
 button{border:0;border-radius:8px;padding:11px 17px;font-size:15px;font-weight:700;cursor:pointer}.primary{background:#263234;color:white}.secondary{background:#e9eeeb;color:var(--ink)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.result{display:none;background:white;border:2px solid var(--gold);border-radius:12px;padding:20px;margin-top:18px}.score{font-size:34px;font-weight:800}.review{margin-top:12px;color:var(--muted);font-size:14px}.correct{border-color:#7ab99b;background:#f1faf5}.wrong{border-color:#d58d8d;background:#fff5f5}.manual{background:#fff8e9;padding:12px;border-radius:8px;margin-top:10px}.manual input{width:75px;padding:7px;border:1px solid var(--line);border-radius:6px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+ .tile-instructions{font-size:13px;color:var(--muted);margin:7px 0 10px}.answer-zone{min-height:55px;border:2px dashed #b9c5bf;border-radius:9px;padding:9px;display:flex;gap:7px;flex-wrap:wrap;align-items:center;background:#fbfcfb}.answer-zone .placeholder{color:#899492;font-size:13px}.tile-bank{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;padding:10px;background:#f1f4f2;border-radius:9px;min-height:48px}.tile{background:#fff;border:1px solid #cbd5d0;color:#263234;padding:7px 11px;border-radius:7px;font-size:14px;box-shadow:0 1px 2px #0000000b}.tile:hover{border-color:var(--gold);background:#fffdf7}.answer-zone .tile{background:#fff8e9;border-color:#d6bd87}.small-reset{margin-top:8px;background:#edf1ef;color:#4d5955;padding:6px 10px;font-size:12px}.tile.dragging{opacity:.45}
 @media(max-width:620px){.meta{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.panel,.section{padding:14px}}
 @media print{header{background:white;color:#222;border-color:#999}.sub{color:#555}body{background:white}.panel,.section,.question{break-inside:avoid}.actions{display:none}}
 </style>
@@ -33,15 +34,15 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
  <div class="desc" style="margin:8px 0 0">ဖြေဆိုထားသော မေးခွန်းများ: <b id="answered">0</b> / 100</div>
 </div>
 <div class="section"><h2>Part 1 – Vocabulary Multiple Choice</h2><p class="desc">30 marks · မြန်မာအဓိပ္ပာယ်နှင့် ကိုက်ညီသော Pinyin ကို ရွေးပါ။</p><div id="part1"></div></div>
-<div class="section"><h2>Part 2 – Sentence Construction</h2><p class="desc">20 marks · မြန်မာဝါကျကို Pinyin ဖြင့် ပြန်ဆိုပါ။ စာကြောင်းတစ်ကြောင်းလျှင် ၁ မှတ်။ ဤအပိုင်းကို ဆရာ/ဆရာမက ကိုယ်တိုင်စစ်ဆေးပါမည်။</p><div id="part2"></div></div>
+<div class="section"><h2>Part 2 – Sentence Construction</h2><p class="desc">20 marks · မြန်မာဝါကျကို Pinyin စကားလုံးကတ်များဖြင့် အစီအစဉ်မှန်အောင် ဆွဲချပါ။ စာကြောင်းတစ်ကြောင်းလျှင် ၁ မှတ်။ စနစ်က အလိုအလျောက် အမှတ်ပေးပါမည်။</p><div id="part2"></div></div>
 <div class="section"><h2>Part 3 – Paragraph Reading & Comprehension</h2><p class="desc">30 marks · စာပိုဒ်ကို ဖတ်ပြီး အဖြေမှန်တစ်ခုကို ရွေးပါ။</p><div id="part3"></div></div>
 <div class="section"><h2>Part 4 – Paragraph Title Matching</h2><p class="desc">20 marks · စာပိုဒ်တစ်ပိုဒ်ချင်းစီ၏ အဓိကအကြောင်းအရာနှင့် ကိုက်ညီသော ခေါင်းစဉ်ကို ရွေးပါ။</p><div id="part4"></div></div>
 <div class="actions"><button class="primary" onclick="submitTest()">Submit test & mark</button><button class="secondary" onclick="window.print()">Print test</button><button class="secondary" onclick="resetTest()">Reset answers</button></div>
 <div class="result" id="result">
- <h2>Test Result</h2><div id="studentResult"></div><div class="score" id="autoScore"></div><div id="manualBox" class="manual"></div><div class="score" id="finalScore"></div><div class="review" id="review"></div>
+ <h2>Test Result</h2><div id="studentResult"></div><div class="score" id="autoScore"></div><div class="score" id="finalScore"></div><div class="review" id="review"></div>
 </div>
 </main>
-<footer>Chinese Beginner Test · Pinyin + Myanmar · Teacher review required for Part 2</footer>
+<footer>Chinese Beginner Test · Pinyin + Myanmar · All 100 marks are automatically scored</footer>
 <script>
 const p1=[
 ["သစ်တော",["tiān kōng","sēn lín","shù shàng","shū běn"],1],
@@ -77,6 +78,29 @@ const p1=[
 ];
 const p2=[
 "ကျွန်တော်က မြန်မာလူမျိုးဖြစ်ပါတယ်။","ကျွန်မရဲ့ညီမလေးက ပန်းရောင်ကို ကြိုက်တယ်။","မင်းမှာ စာအုပ်ဘယ်နှအုပ်ရှိလဲ။","ကျွန်တော်တို့ မနက်ဖြန် ကျောင်းကို သွားမယ်။","သူက ကျွန်တော့်ရဲ့အစ်ကိုဖြစ်ပြီး အရမ်းချောတယ်။","ဒီခွေးလေးက အရမ်းချစ်စရာကောင်းတယ်။","ကျွန်မ အခု ဗိုက်ဆာနေပြီ။","ဒီပန်းသီးတစ်လုံး ဘယ်လောက်ကျလဲ။","ကျွန်တော့်အဖေက နေ့တိုင်း အလုပ်သွားတယ်။","မင်း ဘာကြောင့် စိတ်ဆိုးနေတာလဲ။","ကျွန်မမှာ အပြာရောင်ထီးတစ်လက်ရှိတယ်။","မင်းရဲ့ဖုန်းနံပါတ် ဘယ်လောက်လဲ။","ဒီဆိုင်က ခေါက်ဆွဲကြော်ကို ကျွန်တော် အရမ်းကြိုက်တယ်။","သူတို့အားလုံး တရုတ်စာကို နားလည်တယ်။","ကျွန်မရဲ့အမေက မနေ့က သစ်သီးဝယ်ခဲ့တယ်။","ဒီကော်ဖီက အရမ်းပူတယ်။","မင်းရဲ့မွေးနေ့က ဘယ်နေ့လဲ။","ကျွန်တော်က သူငယ်ချင်းကို ကူညီချင်တယ်။","သူ့ရဲ့ဆံပင်က ရှည်ပြီး မျက်လုံးက ကြီးတယ်။","ကျေးဇူးတင်ပါတယ်။ မင်းက အရမ်းကောင်းတဲ့သူငယ်ချင်းပါ။"
+];
+const p2Tiles=[["Miǎn diàn rén", "wǒ", "shì"], ["fěn hóng sè", "wǒ de", "xǐ huān", "mèi mei"], ["shū", "nǐ", "jǐ běn", "yǒu"], ["qù", "míng tiān", "xué xiào", "wǒ men"], ["shuài", "tā", "wǒ de", "shì", "gē ge", "hěn", "tā"], ["hěn", "zhè", "kě ài", "xiǎo gǒu", "zhī"], ["è le", "wǒ", "xiàn zài"], ["duō shǎo qián", "zhè ge", "píng guǒ"], ["měi tiān", "qù", "wǒ bà ba", "shàng bān"], ["shēng qì", "nǐ", "wèi shén me"], ["yǔ sǎn", "wǒ", "lán sè de", "yǒu", "yì bǎ"], ["diàn huà hào mǎ", "nǐ de", "shì", "duō shǎo"], ["chǎo miàn", "wǒ", "zhè jiā diàn de", "hěn", "xǐ huān"], ["Zhōng wén", "dǒng", "tā men", "dōu"], ["shuǐ guǒ", "zuó tiān", "wǒ mā ma", "mǎi le"], ["hěn rè", "zhè bēi", "kā fēi"], ["shēng rì", "nǐ de", "shì", "xīng qī jǐ"], ["péng yǒu", "wǒ", "bāng máng", "xiǎng"], ["yǎn jing", "tā de", "hěn dà", "tóu fa", "hěn cháng"], ["nǐ", "xiè xie", "yí gè", "shì", "hěn hǎo de", "péng yǒu"]];
+const p2Answers=[
+["wǒ","shì","Miǎn diàn rén"],
+["wǒ de","mèi mei","xǐ huān","fěn hóng sè"],
+["nǐ","yǒu","jǐ běn","shū"],
+["wǒ men","míng tiān","qù","xué xiào"],
+["tā","shì","wǒ de","gē ge","tā","hěn","shuài"],
+["zhè","zhī","xiǎo gǒu","hěn","kě ài"],
+["wǒ","xiàn zài","è le"],
+["zhè ge","píng guǒ","duō shǎo qián"],
+["wǒ bà ba","měi tiān","qù","shàng bān"],
+["nǐ","wèi shén me","shēng qì"],
+["wǒ","yǒu","yì bǎ","lán sè de","yǔ sǎn"],
+["nǐ de","diàn huà hào mǎ","shì","duō shǎo"],
+["wǒ","hěn","xǐ huān","zhè jiā diàn de","chǎo miàn"],
+["tā men","dōu","dǒng","Zhōng wén"],
+["wǒ mā ma","zuó tiān","mǎi le","shuǐ guǒ"],
+["zhè bēi","kā fēi","hěn rè"],
+["nǐ de","shēng rì","shì","xīng qī jǐ"],
+["wǒ","xiǎng","bāng máng","péng yǒu"],
+["tā de","tóu fa","hěn cháng","yǎn jing","hěn dà"],
+["xiè xie","nǐ","shì","yí gè","hěn hǎo de","péng yǒu"]
 ];
 const passages=[
 ["Reading 1 – Wǒ de jiā (我的家)",`Wǒ jiào Míng Míng, wǒ shì Miǎn diàn rén. Wǒ jīn nián shí èr suì. Wǒ jiā yǒu wǔ gè rén: bà ba, mā ma, gē ge, mèi mei hé wǒ.\n\nWǒ bà ba shì lǎo shī, tā měi tiān qù xué xiào shàng bān. Wǒ mā ma xǐ huān zuò fàn, tā zuò de fàn hěn hǎo chī. Wǒ gē ge xǐ huān wán diàn nǎo, dàn shì wǒ mèi mei bù xǐ huān wán diàn nǎo. Tā zuì xǐ huān chàng gē hé tiào wǔ.\n\nWǒ hěn xǐ huān wǒ de jiā rén. Wǒ men měi gè xīng qī liù dōu zài jiā chī fàn. Yǒu shí hou, wǒ men yě huì yì qǐ qù chāo shì mǎi shuǐ guǒ.`,
@@ -131,26 +155,30 @@ function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt
 function radioQ(container,id,q,opts){let d=document.createElement('div');d.className='question';d.id='qbox'+id;d.innerHTML=`<div class="qtitle">${id}. ${esc(q)}</div><div class="opts">${opts.map((o,i)=>`<label class="opt"><input type="radio" name="q${id}" value="${i}" onchange="updateProgress()"><span>${String.fromCharCode(65+i)}. <span class="pinyin">${esc(o)}</span></span></label>`).join('')}</div>`;container.appendChild(d)}
 function render(){
  let a=document.getElementById('part1');p1.forEach((q,i)=>radioQ(a,i+1,q[0],q[1]));
- let b=document.getElementById('part2');p2.forEach((q,i)=>{let d=document.createElement('div');d.className='question';d.innerHTML=`<div class="qtitle">${i+1}. ${esc(q)}</div><textarea class="sentence" id="s${i}" placeholder="Write your answer in Pinyin..."></textarea>`;b.appendChild(d)});
+ let b=document.getElementById('part2');p2.forEach((q,i)=>{let d=document.createElement('div');d.className='question';d.id='p2box'+i;d.innerHTML=`<div class="qtitle">${i+1}. ${esc(q)}</div><div class="tile-instructions">အောက်ပါ Pinyin စကားလုံးကတ်များကို အစီအစဉ်မှန်အောင် ဆွဲချပါ။ ဖုန်း/တက်ဘလက်တွင် ကတ်ကိုနှိပ်၍လည်း ထည့်နိုင်ပါသည်။</div><div class="answer-zone" id="answer${i}" ondragover="allowDrop(event)" ondrop="dropTile(event,${i})"><span class="placeholder">Pinyin tiles ကို ဒီနေရာသို့ ဆွဲချပါ...</span></div><div class="tile-bank" id="bank${i}" ondragover="allowDrop(event)" ondrop="dropTile(event,${i})"></div><button type="button" class="small-reset" onclick="clearTiles(${i})">Clear this sentence</button><div class="p2feedback" id="p2feedback${i}"></div>`;b.appendChild(d);p2Tiles[i].forEach((word,j)=>{let tile=document.createElement('button');tile.type='button';tile.className='tile';tile.draggable=true;tile.textContent=word;tile.dataset.word=word;tile.dataset.q=i;tile.dataset.tile=j;tile.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',`${i}:${j}`)});tile.addEventListener('click',()=>moveTile(i,j));document.getElementById('bank'+i).appendChild(tile)})});
  let c=document.getElementById('part3');let n=31;passages.forEach(p=>{let h=document.createElement('div');h.className='passage';h.innerHTML=`<b>${esc(p[0])}</b><div style="white-space:pre-line;margin-top:8px">${esc(p[1])}</div>`;c.appendChild(h);p[2].forEach(q=>radioQ(c,n++,q[0],q[1]))});
  let f=document.getElementById('part4');let k=61;sets.forEach(set=>{let d=document.createElement('div');d.className='question';d.innerHTML=`<div class="qtitle">${set[0]}</div><div class="desc">Titles: ${set[1].map((t,i)=>`${String.fromCharCode(65+i)}. ${esc(t)}`).join('　 |　 ')}</div>`;set[2].forEach((para,i)=>{let opts=set[1].map((t,j)=>`<option value="${j}">${String.fromCharCode(65+j)}. ${esc(t)}</option>`).join('');d.innerHTML+=`<div class="passage"><b>Paragraph ${i+1}</b><div style="margin:7px 0">${esc(para)}</div><select class="title-select" id="t${k}" onchange="updateProgress()"><option value="">Choose a title...</option>${opts}</select></div>`;k++});f.appendChild(d)});
 }
-function updateProgress(){let count=0;for(let i=1;i<=30;i++)if(document.querySelector(`input[name=q${i}]:checked`))count++;for(let i=31;i<=60;i++)if(document.querySelector(`input[name=q${i}]:checked`))count++;for(let i=61;i<=80;i++)if(document.getElementById('t'+i).value!=='')count++;for(let i=0;i<20;i++)if(document.getElementById('s'+i).value.trim())count++;document.getElementById('answered').textContent=count;document.getElementById('progress').style.width=(count)+'%'}
+function allowDrop(e){e.preventDefault()}
+function moveTile(q,j){let tile=document.querySelector(`.tile[data-q="${q}"][data-tile="${j}"]`);if(!tile)return;let answer=document.getElementById('answer'+q),bank=document.getElementById('bank'+q);if(tile.parentElement===bank)answer.appendChild(tile);else bank.appendChild(tile);refreshPlaceholder(q);updateProgress()}
+function dropTile(e,q){e.preventDefault();let raw=e.dataTransfer.getData('text/plain').split(':');let sourceQ=Number(raw[0]),j=Number(raw[1]);if(sourceQ!==q)return;let tile=document.querySelector(`.tile[data-q="${q}"][data-tile="${j}"]`);if(tile)e.currentTarget.appendChild(tile);refreshPlaceholder(q);updateProgress()}
+function refreshPlaceholder(q){let a=document.getElementById('answer'+q);let p=a.querySelector('.placeholder');if(a.querySelectorAll('.tile').length===0){if(!p){p=document.createElement('span');p.className='placeholder';p.textContent='Pinyin tiles ကို ဒီနေရာသို့ ဆွဲချပါ...';a.appendChild(p)}}else if(p)p.remove()}
+function clearTiles(q){let a=document.getElementById('answer'+q),b=document.getElementById('bank'+q);Array.from(a.querySelectorAll('.tile')).forEach(t=>b.appendChild(t));refreshPlaceholder(q);updateProgress()}
+function updateProgress(){let count=0;for(let i=1;i<=30;i++)if(document.querySelector(`input[name=q${i}]:checked`))count++;for(let i=31;i<=60;i++)if(document.querySelector(`input[name=q${i}]:checked`))count++;for(let i=61;i<=80;i++)if(document.getElementById('t'+i).value!=='')count++;for(let i=0;i<20;i++)if(document.getElementById('answer'+i).querySelectorAll('.tile').length)count++;document.getElementById('answered').textContent=count;document.getElementById('progress').style.width=(count)+'%'}
 function submitTest(){
- let auto=0,unanswered=0,wrong=[];
- p1.forEach((q,i)=>{let v=document.querySelector(`input[name=q${i+1}]:checked`);if(v&&+v.value===q[2]){auto++;document.getElementById('qbox'+(i+1)).classList.add('correct')}else{unanswered+=!v;document.getElementById('qbox'+(i+1)).classList.add('wrong');wrong.push(i+1)}});
- let id=31;passages.forEach(p=>p[2].forEach(q=>{let v=document.querySelector(`input[name=q${id}]:checked`);if(v&&+v.value===q[2]){auto++;document.getElementById('qbox'+id).classList.add('correct')}else{unanswered+=!v;document.getElementById('qbox'+id).classList.add('wrong');wrong.push(id)}id++}));
- id=61;sets.forEach(s=>s[2].forEach((para,i)=>{let v=document.getElementById('t'+id);if(v.value!==''&&+v.value===s[3][i])auto++;else{unanswered+=v.value==='';wrong.push(id)}id++}));
+ let auto=0,wrong=[];
+ document.querySelectorAll('.question').forEach(x=>x.classList.remove('correct','wrong'));
+ p1.forEach((q,i)=>{let v=document.querySelector(`input[name=q${i+1}]:checked`);if(v&&+v.value===q[2]){auto++;document.getElementById('qbox'+(i+1)).classList.add('correct')}else{document.getElementById('qbox'+(i+1)).classList.add('wrong');wrong.push(i+1)}});
+ p2.forEach((q,i)=>{let actual=Array.from(document.getElementById('answer'+i).querySelectorAll('.tile')).map(t=>t.dataset.word);let expected=p2Answers[i];let ok=actual.length===expected.length&&actual.every((word,j)=>word===expected[j]);let box=document.getElementById('p2box'+i),fb=document.getElementById('p2feedback'+i);if(ok){auto++;box.classList.add('correct');fb.textContent='မှန်ကန်ပါသည်။ +1 mark';fb.style.color='#24764c'}else{box.classList.add('wrong');fb.textContent='မမှန်ပါ။ 0 mark';fb.style.color='#a33';wrong.push('P2-'+(i+1))}});
+ let id=31;passages.forEach(p=>p[2].forEach(q=>{let v=document.querySelector(`input[name=q${id}]:checked`);if(v&&+v.value===q[2]){auto++;document.getElementById('qbox'+id).classList.add('correct')}else{document.getElementById('qbox'+id).classList.add('wrong');wrong.push(id)}id++}));
+ id=61;sets.forEach(s=>s[2].forEach((para,i)=>{let v=document.getElementById('t'+id);if(v.value!==''&&+v.value===s[3][i])auto++;else{wrong.push(id);v.style.borderColor='#d58d8d'}if(v.value!==''&&+v.value===s[3][i])v.style.borderColor='#7ab99b';id++}));
  let name=document.getElementById('student').value.trim()||'Student';document.getElementById('studentResult').textContent='Student: '+name;
- document.getElementById('autoScore').textContent=`Auto-marked score: ${auto} / 80`;
- document.getElementById('manualBox').innerHTML=`<b>Part 2 – Teacher marking</b><p>Sentence construction score (0–20): <input type="number" id="manualScore" min="0" max="20" value="0" oninput="updateFinal(${auto})"> / 20</p><small>Teacher: enter the student's sentence-construction mark after checking the Pinyin, vocabulary and word order.</small>`;
- document.getElementById('finalScore').textContent=`Final score: ${auto} + 0 / 100 = ${auto} / 100`;
- document.getElementById('review').textContent=`Unanswered or incorrect auto-marked questions: ${wrong.length}. Green = correct; red = incorrect or unanswered.`;
+ document.getElementById('autoScore').textContent=`Automatically marked score: ${auto} / 100`;
+ document.getElementById('finalScore').textContent=`Final score: ${auto} / 100`;
+ document.getElementById('review').textContent=`Incorrect or unanswered questions: ${wrong.length}. Green = correct; red = incorrect or unanswered. Part 2 gets 1 mark only when every tile is in the exact correct order.`;
  document.getElementById('result').style.display='block';document.getElementById('result').scrollIntoView({behavior:'smooth'});
- document.getElementById('manualScore').addEventListener('input',()=>updateFinal(auto));
 }
-function updateFinal(auto){let m=Math.max(0,Math.min(20,Number(document.getElementById('manualScore').value)||0));document.getElementById('finalScore').textContent=`Final score: ${auto} + ${m} / 100 = ${auto+m} / 100`}
-function resetTest(){if(!confirm('Clear all answers and start again?'))return;document.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);document.querySelectorAll('textarea').forEach(x=>x.value='');document.querySelectorAll('select').forEach(x=>x.value='');document.querySelectorAll('.question').forEach(x=>x.classList.remove('correct','wrong'));document.getElementById('result').style.display='none';updateProgress();window.scrollTo({top:0,behavior:'smooth'})}
+function resetTest(){if(!confirm('Clear all answers and start again?'))return;document.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);for(let i=0;i<20;i++)clearTiles(i);document.querySelectorAll('select').forEach(x=>x.value='');document.querySelectorAll('.question').forEach(x=>x.classList.remove('correct','wrong'));document.querySelectorAll('.p2feedback').forEach(x=>x.textContent='');document.querySelectorAll('.title-select').forEach(x=>x.style.borderColor='');document.getElementById('result').style.display='none';updateProgress();window.scrollTo({top:0,behavior:'smooth'})}
 render();updateProgress();
 </script>
 </body></html>
